@@ -11,9 +11,9 @@ class ProductsScreen extends StatefulWidget {
 }
 
 class _ProductsScreenState extends State<ProductsScreen> {
-  List<ProductModel> products = [];
-  bool isLoading = true;
-  bool hasError = false;
+  List<ProductModel> productts = [];
+  bool isloading = true;
+  bool haserror = false;
 
   @override
   void initState() {
@@ -23,18 +23,18 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
   Future<void> loadProducts() async {
     setState(() {
-      isLoading = true;
-      hasError = false;
+      isloading = true;
+      haserror = false;
     });
 
     try {
-      products = await Service().fetchproduct();
+      productts = await Service().fetchproduct();
     } catch (e) {
-      hasError = true;
+      haserror = true;
     }
 
     if (!mounted) return;
-    setState(() => isLoading = false);
+    setState(() => isloading = false);
   }
 
   @override
@@ -46,11 +46,11 @@ class _ProductsScreenState extends State<ProductsScreen> {
   }
 
   Widget _buildBody() {
-    if (isLoading) {
+    if (isloading) {
       return const Center(child: CircularProgressIndicator());
     }
 
-    if (hasError) {
+    if (haserror) {
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -68,9 +68,9 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
     return ListView.separated(
       separatorBuilder: (context, index) => const Divider(height: 13),
-      itemCount: products.length,
+      itemCount: productts.length,
       itemBuilder: (context, index) {
-        final product = products[index];
+        final product = productts[index];
         return InkWell(
           onTap: () {
             Navigator.push(
