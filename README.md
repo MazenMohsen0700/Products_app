@@ -4,7 +4,7 @@ A new Flutter project.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+Video of Project https://drive.google.com/drive/folders/1rDU2Op2ps8yPv2l88sfqYpR5AhDCbswl?usp=drive_link
 
 A few resources to get you started if this is your first Flutter project:
 
